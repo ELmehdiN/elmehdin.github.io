@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio d’El Mehdi Naghbal, diplômé en génie aérospatial (M.Ing., ÉTS) et CPI.">
+<title>El Mehdi Naghbal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an engineering drawing sheet. Title block in the hero, one numbered sheet per project, figures framed with numbered callouts. */
+:root{
+  --paper:#ECECE8; --panel:#F7F7F4; --ink:#141414; --muted:#4F5257; --line:#C4C3BC; --fill:#DCDBD5; --accent:#B93C0C;
+  --display:"Sora", "Helvetica Neue", Arial, sans-serif;
+  --body:"Sora", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#131517; --panel:#1B1E21; --ink:#EDEDE9; --muted:#A8ACB1; --line:#34383D; --fill:#262A2E; --accent:#FF8A4C; color-scheme:dark } }
+:root[data-theme="dark"]{ --paper:#131517; --panel:#1B1E21; --ink:#EDEDE9; --muted:#A8ACB1; --line:#34383D; --fill:#262A2E; --accent:#FF8A4C; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6; font-weight:400}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--paper)}
+a{color:var(--ink); text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+img{display:block; max-width:100%; height:auto}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+p{margin:0}
+
+/* language */
+.en{display:none}
+html[data-lang="en"] .en{display:revert}
+html[data-lang="en"] .fr{display:none}
+
+.wrap{max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* nav */
+header.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--paper); border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; padding-block:12px}
+.brand{font-family:var(--display); font-weight:700; letter-spacing:.06em; text-decoration:none}
+nav.links{display:flex; flex-wrap:wrap; gap:4px 22px}
+nav.links a{text-decoration:none; padding:8px 0}
+.lang{display:inline-flex; border:1px solid var(--ink); border-radius:999px; overflow:hidden}
+.lang button{font:inherit; font-family:var(--mono); font-size:12px; background:transparent; color:var(--ink); border:0; padding:8px 14px; min-height:36px; cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+/* hero */
+.hero{padding-block:clamp(48px,8vw,96px) 40px}
+.hero h1{font-size:clamp(52px,10vw,132px); line-height:.92; letter-spacing:-.035em; font-weight:700}
+.hero h1 span{color:var(--accent)}
+.hero-grid{margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:32px 56px; align-items:end}
+.lede{font-size:clamp(18px,1.8vw,21px); line-height:1.5; max-width:34em; font-weight:300}
+.titleblock{border:1.5px solid var(--ink); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:14px}
+.titleblock div{padding:10px 12px; border-right:1px solid var(--ink); border-bottom:1px solid var(--ink)}
+.titleblock div:nth-child(2n){border-right:0}
+.titleblock div:nth-last-child(-n+2){border-bottom:0}
+.titleblock dt{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.titleblock dd{margin:2px 0 0; font-weight:600}
+
+/* framed figure (window) */
+.frame{position:relative; border:1.5px solid var(--ink); border-radius:12px; background:var(--panel); overflow:hidden}
+.frame .bar{height:22px; border-bottom:1.5px solid var(--ink); display:flex; align-items:center; gap:6px; padding:0 10px}
+.frame .bar i{width:7px; height:7px; border:1px solid var(--ink); border-radius:50%}
+.frame .bar span{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--muted)}
+.fig{position:relative}
+.fig.dark{background:#0B1A2E}
+.fig.purple{background:#2E2B55}
+.cap{display:flex; gap:10px; margin-top:10px; font-size:13.5px; color:var(--muted)}
+.cap b{color:var(--ink); font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; white-space:nowrap}
+.hero-fig{margin-top:48px}
+
+/* numbered callouts */
+.pin{position:absolute; left:calc(var(--x) - 13px); top:calc(var(--y) - 13px); width:26px; height:26px; border-radius:50%; background:#FFFFFF; color:#141414; border:1.5px solid #141414; display:grid; place-items:center; font-size:12.5px; font-weight:700; box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.legend{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.legend li{display:grid; grid-template-columns:26px 1fr; gap:12px; align-items:start; font-size:14.5px}
+.legend li::before{content:attr(data-n); width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ink); display:grid; place-items:center; font-size:12.5px; font-weight:700; background:var(--panel)}
+.legend b{font-weight:600}
+.legend span{color:var(--muted)}
+
+/* index */
+.index{padding-block:24px 64px}
+.index ol{list-style:none; margin:0; padding:0; border-top:1.5px solid var(--ink)}
+.index li a{display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:8px 20px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--line); text-decoration:none}
+.index li a:hover .t{color:var(--accent)}
+.index .n{font-family:var(--mono); font-size:13px; color:var(--muted)}
+.index .t{font-family:var(--display); font-size:clamp(17px,2vw,22px); font-weight:600; line-height:1.3}
+.index .m{font-family:var(--mono); font-size:12px; color:var(--muted); text-align:right}
+@media (max-width:640px){ .index li a{grid-template-columns:40px minmax(0,1fr)} .index .m{grid-column:2; text-align:left} }
+
+/* project sheet */
+.sheet{border-top:1.5px solid var(--ink); padding-block:56px 72px}
+.sheet-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; align-items:baseline}
+.sheet-head .num{font-family:var(--display); font-size:44px; font-weight:700; line-height:1}
+.sheet-head .tags{font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.sheet-head h2{grid-column:1 / -1; font-size:clamp(28px,4vw,46px); line-height:1.12; letter-spacing:-.015em; font-weight:700; margin-top:14px; max-width:20ch}
+.sheet-body{margin-top:32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:36px 56px; align-items:start}
+.sheet-body > *{min-width:0}
+.prose{display:grid; gap:14px; max-width:36em}
+.prose p{color:var(--ink)}
+.meta{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; border-left:1.5px solid var(--ink); padding-left:14px; font-size:14px}
+.meta dt{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+.meta dd{margin:0}
+.figs{display:grid; gap:20px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:16px}
+.stats div{border-top:1.5px solid var(--ink); padding-top:8px}
+.stats dt{font-size:13px; color:var(--muted)}
+.stats dd{margin:2px 0 0; font-family:var(--display); font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
+.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.chips li{border:1.5px solid var(--ink); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; background:var(--panel)}
+.bubble{display:inline-block; border:1.5px solid var(--ink); border-radius:14px; background:var(--panel); padding:7px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:500}
+.step{font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase; margin-bottom:8px; display:block}
+.two{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px}
+.note{border:1.5px dashed var(--line); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* charts */
+svg.chart{display:block; width:100%; height:auto; font-family:var(--body)}
+svg.chart .ax{stroke:var(--ink); stroke-width:1}
+svg.chart .crv{stroke:var(--ink); stroke-width:2; fill:none; stroke-linejoin:round}
+svg.chart .dash{stroke:var(--ink); stroke-width:1; stroke-dasharray:4 3}
+svg.chart .env{fill:var(--fill)}
+svg.chart .dot{fill:var(--ink)}
+svg.chart text{fill:var(--muted); font-size:12px}
+svg.chart text.k{fill:var(--ink); font-weight:600}
+
+/* bars */
+.bars{display:grid; gap:12px}
+.bars div{display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:12px; font-size:14px}
+.bars i{display:flex; align-items:center; gap:10px; font-style:normal}
+.bars i::before{content:""; height:18px; width:var(--w); background:var(--ink); border-radius:2px; flex:none}
+.bars i b{font-variant-numeric:tabular-nums}
+
+/* flow */
+.flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:14px; counter-reset:f}
+.flow div{border:1.5px solid var(--ink); border-radius:12px; background:var(--panel); padding:14px; display:grid; gap:6px; counter-increment:f}
+.flow div::before{content:counter(f); width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ink); display:grid; place-items:center; font-size:12.5px; font-weight:700}
+.flow b{font-weight:600}
+.flow span{font-size:13.5px; color:var(--muted)}
+.big{font-family:var(--display); font-size:clamp(44px,6vw,64px); font-weight:700; line-height:1; letter-spacing:-.02em; color:var(--accent)}
+
+/* table */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums}
+th{text-align:left; font-weight:600; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--ink); padding:7px 8px 7px 0}
+td{border-bottom:1px solid var(--line); padding:6px 8px 6px 0}
+td.r, th.r{text-align:right}
+
+/* timeline */
+.section{border-top:1.5px solid var(--ink); padding-block:56px 72px}
+.section h2{font-size:clamp(34px,5vw,56px); letter-spacing:-.02em; font-weight:700}
+.tl{margin-top:28px; display:grid}
+.tl .row{display:grid; grid-template-columns:130px minmax(0,1fr) auto; gap:6px 24px; padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline}
+.tl .y{font-family:var(--display); font-size:20px; font-weight:600; font-variant-numeric:tabular-nums}
+.tl h3{font-size:18px; font-weight:600}
+.tl p{color:var(--muted); font-size:14.5px; margin-top:2px}
+.tl .k{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 10px}
+@media (max-width:640px){ .tl .row{grid-template-columns:1fr} }
+
+.grid4{margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:28px}
+.grid4 div{border-top:1.5px solid var(--ink); padding-top:12px}
+.grid4 h3{font-size:17px; font-weight:600; margin-bottom:6px}
+.grid4 p{color:var(--muted); font-size:14.5px}
+.certs{margin-top:40px; list-style:none; padding:0; border-top:1.5px solid var(--ink)}
+.certs li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; padding:13px 0; border-bottom:1px solid var(--line); font-size:15px}
+.certs li span{font-family:var(--mono); font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+
+/* contact */
+.contact{background:var(--ink); color:var(--paper)}
+.contact .wrap{padding-block:clamp(64px,8vw,104px) 40px}
+.contact h2{font-size:clamp(30px,5vw,58px); line-height:1.08; letter-spacing:-.02em; max-width:18ch}
+.contact .rows{margin-top:36px; display:grid; gap:12px; max-width:640px}
+.contact .rows div{display:grid; grid-template-columns:110px minmax(0,1fr) auto; gap:12px; align-items:center; border-top:1px solid color-mix(in srgb, var(--paper) 25%, transparent); padding-top:12px}
+.contact .rows dt{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.06em; opacity:.75}
+.contact .rows dd{margin:0; font-size:17px; user-select:all; overflow-wrap:anywhere}
+.contact a{color:var(--paper)}
+.copy{font:inherit; font-family:var(--mono); font-size:12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 45%, transparent); border-radius:999px; padding:8px 14px; min-height:36px; cursor:pointer}
+.copy:hover{border-color:var(--paper)}
+.foot{margin-top:64px; padding-top:16px; border-top:1px solid color-mix(in srgb, var(--paper) 25%, transparent); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:var(--mono); font-size:12px; opacity:.75}
+@media (max-width:520px){ .contact .rows div{grid-template-columns:1fr auto} .contact .rows dt{grid-column:1 / -1} }
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">EMN<span style="color:var(--accent)">.</span></a>
+    <nav class="links mono" aria-label="Sections">
+      <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a>
+      <a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="btn-fr" data-l="fr" aria-pressed="true">FR</button>
+      <button type="button" id="btn-en" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <p class="mono muted"><span class="fr">Portfolio · Génie aérospatial · Montréal</span><span class="en">Portfolio · Aerospace engineering · Montréal</span></p>
+  <h1 style="margin-top:18px">El Mehdi<br>Naghbal<span>.</span></h1>
+  <div class="hero-grid">
+    <p class="lede"><span class="fr">Diplômé en génie aérospatial (M.Ing., ÉTS) et CPI. Je travaille sur des structures qui doivent tenir, voler et se fabriquer : éléments finis, fatigue, composites et conception.</span><span class="en">Aerospace engineering graduate (M.Eng., ÉTS) and CPI. I work on structures that have to hold, fly and be built: finite elements, fatigue, composites and design.</span></p>
+    <dl class="titleblock">
+      <div><dt><span class="fr">Formation</span><span class="en">Degree</span></dt><dd>M.Ing., ÉTS</dd></div>
+      <div><dt><span class="fr">Statut</span><span class="en">Status</span></dt><dd>CPI, OIQ</dd></div>
+      <div><dt><span class="fr">Spécialité</span><span class="en">Focus</span></dt><dd><span class="fr">Analyse structurale</span><span class="en">Stress analysis</span></dd></div>
+      <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd>FR · EN · AR</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-fig" style="margin-inline:0">
+    <div class="frame">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>CATIA V5</span></div>
+      <div class="fig purple"><img src="img/cargo-3vues.jpg" width="1510" height="1060" alt="Avion-cargo conçu en équipe, vues de dessus, de face, de côté et perspective"></div>
+    </div>
+    <figcaption class="cap"><b>Fig. 01</b><span class="fr">Avion-cargo long-courrier, vues à l’échelle. ÉTS, MEC671, 2023.</span><span class="en">Long-range cargo aircraft, scaled views. ÉTS, MEC671, 2023.</span></figcaption>
+  </figure>
+</section>
+
+<section class="wrap index" id="projets" aria-labelledby="idx-t">
+  <h2 id="idx-t" class="mono muted" style="font-family:var(--mono); font-size:12.5px; font-weight:500; margin-bottom:14px"><span class="fr">Projets</span><span class="en">Projects</span></h2>
+  <ol>
+    <li><a href="#p1"><span class="n">01</span><span class="t"><span class="fr">Spectre de charge et tolérance aux dommages d’une aile</span><span class="en">Load spectrum and damage tolerance of a wing</span></span><span class="m">Polytechnique · 2024</span></a></li>
+    <li><a href="#p2"><span class="n">02</span><span class="t"><span class="fr">Caisson de voilure : éléments finis contre calcul à la main</span><span class="en">Wing box: finite elements vs hand calculations</span></span><span class="m">Polytechnique · 2024</span></a></li>
+    <li><a href="#p3"><span class="n">03</span><span class="t"><span class="fr">Design conceptuel d’un avion-cargo</span><span class="en">Conceptual design of a cargo aircraft</span></span><span class="m">ÉTS · 2023</span></a></li>
+    <li><a href="#p4"><span class="n">04</span><span class="t"><span class="fr">Écoulement transsonique, de l’ONERA-D à l’ONERA M6</span><span class="en">Transonic flow, from ONERA-D to ONERA M6</span></span><span class="m">ÉTS · 2023</span></a></li>
+    <li><a href="#p5"><span class="n">05</span><span class="t"><span class="fr">Fiabilité d’une plaque composite fissurée</span><span class="en">Reliability of a cracked composite plate</span></span><span class="m"><span class="fr">Mémoire</span><span class="en">Thesis</span> · 2020</span></a></li>
+    <li><a href="#p6"><span class="n">06</span><span class="t"><span class="fr">Formage composite au LIPEC</span><span class="en">Composite forming at LIPEC</span></span><span class="m">LIPEC · 2024</span></a></li>
+  </ol>
+</section>
+
+<!-- 01 -->
+<article class="wrap sheet" id="p1" aria-labelledby="p1-t">
+  <div class="sheet-head">
+    <span class="num">01</span>
+    <span class="tags"><span class="fr">Analyse structurale / Fatigue / Tolérance aux dommages</span><span class="en">Stress analysis / Fatigue / Damage tolerance</span></span>
+    <h2 id="p1-t"><span class="fr">Spectre de charge et tolérance aux dommages d’un avion régional</span><span class="en">Load spectrum and damage tolerance of a regional aircraft</span></h2>
+  </div>
+  <div class="sheet-body">
+    <div class="figs">
+      <div>
+        <span class="step"><span class="fr">Contraintes de von Mises, croisière, charge limite</span><span class="en">Von Mises stress, cruise, limit load</span></span>
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Patran / Nastran</span></div>
+          <div class="fig dark">
+            <img src="img/vm-crop.jpg" width="1242" height="574" alt="Contraintes de von Mises sur l’aile en croisière">
+            <span class="pin" style="--x:10%; --y:58%">1</span>
+            <span class="pin" style="--x:40%; --y:45%">2</span>
+            <span class="pin" style="--x:68%; --y:32%">3</span>
+            <span class="pin" style="--x:84%; --y:7%">4</span>
+          </div>
+        </div>
+      </div>
+      <ol class="legend">
+        <li data-n="1"><p><b class="fr">Emplanture :</b><b class="en">Root:</b> <span class="fr">la zone la plus sollicitée, où la flexion est maximale.</span><span class="en">the most loaded area, where bending peaks.</span></p></li>
+        <li data-n="2"><p><b class="fr">Revêtement :</b><b class="en">Skin:</b> <span class="fr">contraintes réparties panneau par panneau, entre les nervures.</span><span class="en">stress spread panel by panel between the ribs.</span></p></li>
+        <li data-n="3"><p><b class="fr">Saumon :</b><b class="en">Tip:</b> <span class="fr">peu de contraintes, mais la plus grande déflexion (16 po).</span><span class="en">low stress, but the largest deflection (16 in).</span></p></li>
+        <li data-n="4"><p><b class="fr">Maximum :</b><b class="en">Maximum:</b> <span class="fr">30,7 ksi, sous la limite élastique du 2024-T3 (42,1 ksi).</span><span class="en">30.7 ksi, below 2024-T3 yield (42.1 ksi).</span></p></li>
+      </ol>
+      <div>
+        <span class="step"><span class="fr">Propagation de fissure (NASGRO)</span><span class="en">Crack growth (NASGRO)</span></span>
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>NASGRO</span></div>
+          <div style="padding:10px 12px 4px">
+            <svg class="chart" viewBox="0 0 330 215" role="img" aria-label="Taille de fissure en fonction du nombre de vols : de 0,05 po à environ 0,19 po en un million de vols, sous le seuil de détection de 0,25 po">
+              <line class="dash" x1="52" y1="21" x2="320" y2="21"></line>
+              <line class="dash" x1="68" y1="21" x2="68" y2="170"></line>
+              <polyline class="crv" points="52,162.9 78.8,160.6 105.6,158.2 132.4,154.8 159.2,150.3 186,145 212.8,137.1 239.6,127.5 266.4,112.8 293.2,94.1 320,63.6"></polyline>
+              <line class="ax" x1="52" y1="170" x2="320" y2="170"></line>
+              <line class="ax" x1="52" y1="14" x2="52" y2="170"></line>
+              <circle class="dot" cx="52" cy="162.9" r="3.5"></circle>
+              <circle class="dot" cx="320" cy="63.6" r="3.5"></circle>
+              <text class="k" x="320" y="36" text-anchor="end"><tspan class="fr">Seuil de détection ≈ 0,25 po</tspan><tspan class="en">Detection threshold ≈ 0.25 in</tspan></text>
+              <text x="73" y="58"><tspan class="fr">Vie de l’aile</tspan><tspan class="en">Wing life</tspan></text>
+              <text x="73" y="72"><tspan class="fr">≈ 60 000 vols</tspan><tspan class="en">≈ 60,000 flights</tspan></text>
+              <text class="k" x="288" y="70" text-anchor="end">≈ 0,19</text>
+              <text x="46" y="167" text-anchor="end">0,05</text>
+              <text x="46" y="131.5" text-anchor="end">0,10</text>
+              <text x="46" y="96" text-anchor="end">0,15</text>
+              <text x="46" y="60.6" text-anchor="end">0,20</text>
+              <text x="46" y="25" text-anchor="end">0,25</text>
+              <text x="52" y="186">0</text>
+              <text x="186" y="186" text-anchor="middle">500 000</text>
+              <text x="320" y="186" text-anchor="end">1 M</text>
+              <text x="186" y="205" text-anchor="middle"><tspan class="fr">Nombre de vols</tspan><tspan class="en">Flights</tspan></text>
+              <text x="11" y="92" text-anchor="middle" transform="rotate(-90 11 92)"><tspan class="fr">Fissure (po)</tspan><tspan class="en">Crack (in)</tspan></text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="fr">Le Mitsubishi MRJ90 devait concurrencer le CRJ et l’ERJ. À partir de sa mission type et des occurrences de rafales et de manœuvres, nous avons construit le spectre de charge de l’aile. L’aile a été modélisée dans Patran (longerons, nervures, revêtement en aluminium 2024-T3) et résolue avec Nastran, puis une fissure a été suivie vol après vol dans NASGRO.</p>
+      <p class="en">The Mitsubishi MRJ90 was meant to compete with the CRJ and ERJ. From its typical mission and gust and manoeuvre occurrences, we built the wing load spectrum. The wing was modelled in Patran (spars, ribs, 2024-T3 aluminium skin) and solved in Nastran, then a crack was tracked flight by flight in NASGRO.</p>
+      <dl class="stats">
+        <div><dt><span class="fr">Déflexion max.</span><span class="en">Max. deflection</span></dt><dd><span class="fr">16 po</span><span class="en">16 in</span></dd></div>
+        <div><dt>Von Mises max.</dt><dd><span class="fr">30,7 ksi</span><span class="en">30.7 ksi</span></dd></div>
+        <div><dt><span class="fr">Limite 2024-T3</span><span class="en">2024-T3 yield</span></dt><dd><span class="fr">42,1 ksi</span><span class="en">42.1 ksi</span></dd></div>
+      </dl>
+      <p class="note"><b class="fr">Un résultat remis en question.</b><b class="en">A result we questioned.</b> <span class="fr">La fissure passe de 0,05 à environ 0,19 po en un million de vols. L’équipe a jugé cette croissance trop lente pour être réaliste et l’a signalé dans le rapport.</span><span class="en">The crack grows from 0.05 to about 0.19 in over a million flights. The team judged this too slow to be realistic and said so in the report.</span></p>
+      <ul class="chips"><li>MSC Patran</li><li>Nastran</li><li>NASGRO</li><li>FAR 25.571</li></ul>
+      <dl class="meta">
+        <dt><span class="fr">Cours</span><span class="en">Course</span></dt><dd>AER6611, Polytechnique Montréal</dd>
+        <dt>Date</dt><dd><span class="fr">Été 2024</span><span class="en">Summer 2024</span></dd>
+        <dt><span class="fr">Équipe</span><span class="en">Team</span></dt><dd>T. Poizot, T. Pigato, O. Romero</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 02 -->
+<article class="wrap sheet" id="p2" aria-labelledby="p2-t">
+  <div class="sheet-head">
+    <span class="num">02</span>
+    <span class="tags"><span class="fr">Éléments finis / Structures idéalisées / Voilure</span><span class="en">Finite elements / Idealized structures / Wing</span></span>
+    <h2 id="p2-t"><span class="fr">Caisson de voilure : éléments finis contre calcul à la main</span><span class="en">Wing box: finite elements vs hand calculations</span></h2>
+  </div>
+  <div class="sheet-body">
+    <div class="figs">
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>HyperWorks</span></div>
+        <div class="fig" style="background:#FFFFFF"><img src="img/wingbox-geom.jpg" width="1098" height="490" alt="Les cinq géométries de caisson : carré, en flèche et trois effilés"></div>
+      </div>
+      <div class="two">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span><span class="fr">Stations</span><span class="en">Stations</span></span></div>
+          <div class="fig" style="background:#FFFFFF">
+            <img src="img/wingbox-mesh.jpg" width="527" height="457" alt="Maillage du caisson avec revêtement, longerons, nervures et stations de mesure">
+            <span class="pin" style="--x:26%; --y:14%">1</span>
+            <span class="pin" style="--x:13%; --y:42%">2</span>
+            <span class="pin" style="--x:53%; --y:56%">3</span>
+            <span class="pin" style="--x:66%; --y:24%">4</span>
+          </div>
+        </div>
+        <ol class="legend">
+          <li data-n="1"><p><b class="fr">Revêtements</b><b class="en">Skins</b> <span class="fr">supérieur et inférieur, en coques.</span><span class="en">upper and lower, as shells.</span></p></li>
+          <li data-n="2"><p><b class="fr">Longerons</b><b class="en">Spars</b> <span class="fr">avant et arrière.</span><span class="en">front and rear.</span></p></li>
+          <li data-n="3"><p><b class="fr">Nervures :</b><b class="en">Ribs:</b> <span class="fr">tranchant, flexion et couple appliqués au centre.</span><span class="en">shear, bending and torque applied at the centre.</span></p></li>
+          <li data-n="4"><p><b class="fr">Lisses :</b><b class="en">Stringers:</b> <span class="fr">efforts relevés aux stations 200 et 205.</span><span class="en">loads read at stations 200 and 205.</span></p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="fr">Cinq caissons avec longerons, revêtements et nervures. Nous avons comparé les efforts axiaux et les flux de cisaillement du modèle éléments finis à ceux de modèles idéalisés calculés à la main. La question : jusqu’où la théorie des poutres reste-t-elle fiable ?</p>
+      <p class="en">Five wing boxes with spars, skins and ribs. We compared the axial loads and shear flows from the FE model with idealized hand calculations. The question: how far can beam theory be trusted?</p>
+      <span class="step" style="margin-top:6px"><span class="fr">Écart moyen sur l’effort axial</span><span class="en">Average error on axial load</span></span>
+      <div class="bars" role="img" aria-label="Tapered1 0,8 %, Tapered2 1,3 %, carré 3,0 %, Tapered0 6,6 %, flèche 11,3 %">
+        <div><span>Tapered1</span><i style="--w:7%"><b>0,8 %</b></i></div>
+        <div><span>Tapered2</span><i style="--w:11.5%"><b>1,3 %</b></i></div>
+        <div><span class="fr">Carré</span><span class="en">Square</span><i style="--w:26.5%"><b>3,0 %</b></i></div>
+        <div><span>Tapered0</span><i style="--w:58%"><b>6,6 %</b></i></div>
+        <div><span class="fr">Flèche</span><span class="en">Swept</span><i style="--w:100%"><b>11,3 %</b></i></div>
+      </div>
+      <p><span class="bubble"><span class="fr">Flèche : la théorie des poutres décroche</span><span class="en">Sweep: beam theory falls behind</span></span></p>
+      <p class="fr">Le calcul à la main suffit tant que la géométrie reste proche de l’idéal. Avec la flèche ou des lisses convergentes, l’écart grimpe, jusqu’à près de 70 % sur certains longerons. C’est là que le modèle éléments finis devient indispensable.</p>
+      <p class="en">Hand calcs hold up while the geometry stays close to ideal. With sweep or converging stringers the error climbs, up to nearly 70% on some spars. That’s where the FE model becomes essential.</p>
+      <dl class="meta">
+        <dt><span class="fr">Cours</span><span class="en">Course</span></dt><dd>AER6611, Polytechnique Montréal</dd>
+        <dt><span class="fr">Équipe</span><span class="en">Team</span></dt><dd>A. Haitof, Y. Lemos Fialho, B. Hanumunthadu, T. Sivayogan</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 03 -->
+<article class="wrap sheet" id="p3" aria-labelledby="p3-t">
+  <div class="sheet-head">
+    <span class="num">03</span>
+    <span class="tags"><span class="fr">Design conceptuel / Performances / Stabilité</span><span class="en">Conceptual design / Performance / Stability</span></span>
+    <h2 id="p3-t"><span class="fr">Design conceptuel d’un avion-cargo long-courrier</span><span class="en">Conceptual design of a long-range cargo aircraft</span></h2>
+  </div>
+  <div class="sheet-body">
+    <div class="figs">
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>CATIA V5</span></div>
+        <div class="fig purple">
+          <img src="img/struct-persp.jpg" width="812" height="291" alt="Structure de l’avion-cargo : voilure, fuselage, empennage, moteurs et trains">
+          <span class="pin" style="--x:39%; --y:72%">1</span>
+          <span class="pin" style="--x:30%; --y:22%">2</span>
+          <span class="pin" style="--x:70%; --y:33%">3</span>
+          <span class="pin" style="--x:33%; --y:50%">4</span>
+          <span class="pin" style="--x:45%; --y:49%">5</span>
+          <span class="pin" style="--x:20%; --y:33%">6</span>
+        </div>
+      </div>
+      <ol class="legend" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+        <li data-n="1"><p><b class="fr">Voilure :</b><b class="en">Wing:</b> <span class="fr">aile basse, flèche 31°, envergure 194,7 pi.</span><span class="en">low wing, 31° sweep, 194.7 ft span.</span></p></li>
+        <li data-n="2"><p><b class="fr">Fuselage :</b><b class="en">Fuselage:</b> <span class="fr">190 pi de long, 18 pi de diamètre.</span><span class="en">190 ft long, 18 ft diameter.</span></p></li>
+        <li data-n="3"><p><b class="fr">Empennage :</b><b class="en">Empennage:</b> <span class="fr">conventionnel.</span><span class="en">conventional.</span></p></li>
+        <li data-n="4"><p><b class="fr">Moteurs :</b><b class="en">Engines:</b> <span class="fr">2 × Trent 700, 75 000 lbf.</span><span class="en">2 × Trent 700, 75,000 lbf.</span></p></li>
+        <li data-n="5"><p><b class="fr">Train principal :</b><b class="en">Main gear:</b> <span class="fr">triple dual tandem.</span><span class="en">triple dual tandem.</span></p></li>
+        <li data-n="6"><p><b class="fr">Train avant :</b><b class="en">Nose gear:</b> <span class="fr">deux roues.</span><span class="en">two wheels.</span></p></li>
+      </ol>
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span><span class="fr">Soute</span><span class="en">Cargo hold</span></span></div>
+        <div class="fig purple"><img src="img/interior-full.jpg" width="921" height="336" alt="Coupe de l’avion-cargo : cabine, pont principal, ponts inférieurs et stockage libre"></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="fr">Le cahier des charges : 4 500 milles nautiques, 160 000 lb de charge utile, Mach 0,83, décollage sous 8 800 pi et atterrissage sous 5 500 pi. En deux phases, nous sommes passés du croquis à une configuration complète : poids, motorisation, géométrie, traînée, centre de gravité, diagramme V-n et stabilité.</p>
+      <p class="en">The requirements: 4,500 nautical miles, 160,000 lb payload, Mach 0.83, takeoff under 8,800 ft and landing under 5,500 ft. In two phases we went from a sketch to a full configuration: weights, engines, geometry, drag, centre of gravity, V-n diagram and stability.</p>
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span><span class="fr">Diagramme V-n</span><span class="en">V-n diagram</span></span></div>
+        <div style="padding:10px 12px 4px">
+          <svg class="chart" viewBox="0 0 337 185" role="img" aria-label="Diagramme V-n : limite FAR n = 2,5 entre V min 459 pi/s et V plongée 1 085 pi/s">
+            <polygon class="env" points="40,150 63.75,147.8 87.5,141.4 111.25,130.6 135,115.5 148.9,104.7 158.75,96.1 182.5,72.4 206.25,44.4 212.3,36.7 297.6,36.7 297.6,150"></polygon>
+            <line class="dash" x1="40" y1="36.7" x2="212.3" y2="36.7"></line>
+            <polyline class="crv" points="40,150 63.75,147.8 87.5,141.4 111.25,130.6 135,115.5 148.9,104.7 158.75,96.1 182.5,72.4 206.25,44.4 212.3,36.7 297.6,36.7 297.6,150"></polyline>
+            <line class="ax" x1="40" y1="150" x2="325" y2="150"></line>
+            <line class="ax" x1="40" y1="14" x2="40" y2="150"></line>
+            <circle class="dot" cx="148.9" cy="104.7" r="3.5"></circle>
+            <text class="k" x="44" y="30"><tspan class="fr">Limite FAR : n = 2,5</tspan><tspan class="en">FAR limit: n = 2.5</tspan></text>
+            <text x="46" y="72"><tspan class="fr">Décrochage</tspan><tspan class="en">Stall</tspan></text>
+            <text class="k" x="250" y="62" text-anchor="middle"><tspan class="fr">Enveloppe de vol</tspan><tspan class="en">Flight envelope</tspan></text>
+            <text x="292" y="100" text-anchor="end"><tspan class="fr">V plongée ≈ 1 085</tspan><tspan class="en">V dive ≈ 1,085</tspan></text>
+            <text x="157" y="121">V min ≈ 459</text>
+            <text x="34" y="154" text-anchor="end">0</text><text x="34" y="109" text-anchor="end">1</text><text x="34" y="64" text-anchor="end">2</text><text x="34" y="18" text-anchor="end">3</text>
+            <text x="40" y="166" text-anchor="middle">0</text><text x="135" y="166" text-anchor="middle">400</text><text x="230" y="166" text-anchor="middle">800</text><text x="325" y="166" text-anchor="end">1 200</text>
+            <text x="182" y="181" text-anchor="middle"><tspan class="fr">Vitesse (pi/s)</tspan><tspan class="en">Speed (ft/s)</tspan></text>
+          </svg>
+        </div>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th><span class="fr">Paramètre</span><span class="en">Parameter</span></th><th class="r">Phase 1</th><th class="r">Phase 2</th></tr></thead>
+          <tbody>
+            <tr><td><span class="fr">Masse au décollage (lb)</span><span class="en">Takeoff weight (lb)</span></td><td class="r">606 467</td><td class="r"><b>606 467</b></td></tr>
+            <tr><td><span class="fr">Masse à vide (lb)</span><span class="en">Empty weight (lb)</span></td><td class="r">278 974</td><td class="r"><b>251 187</b></td></tr>
+            <tr><td><span class="fr">Envergure (pi)</span><span class="en">Span (ft)</span></td><td class="r">208,1</td><td class="r"><b>194,7</b></td></tr>
+            <tr><td><span class="fr">Décollage (pi)</span><span class="en">Takeoff (ft)</span></td><td class="r">5 127</td><td class="r"><b>7 631</b></td></tr>
+            <tr><td><span class="fr">Atterrissage (pi)</span><span class="en">Landing (ft)</span></td><td class="r">4 845</td><td class="r"><b>5 118</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="meta">
+        <dt><span class="fr">Cours</span><span class="en">Course</span></dt><dd>MEC671, ÉTS</dd>
+        <dt>Date</dt><dd><span class="fr">Hiver 2023</span><span class="en">Winter 2023</span></dd>
+        <dt><span class="fr">Équipe</span><span class="en">Team</span></dt><dd>R. Borie, A. Haitof, A. Karam, C. Leducq</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 04 -->
+<article class="wrap sheet" id="p4" aria-labelledby="p4-t">
+  <div class="sheet-head">
+    <span class="num">04</span>
+    <span class="tags"><span class="fr">Aérodynamique / CFD / Transsonique</span><span class="en">Aerodynamics / CFD / Transonic</span></span>
+    <h2 id="p4-t"><span class="fr">Écoulement transsonique : du profil ONERA-D à l’aile ONERA M6</span><span class="en">Transonic flow: from the ONERA-D airfoil to the ONERA M6 wing</span></h2>
+  </div>
+  <div class="sheet-body">
+    <div class="figs">
+      <div class="two">
+        <div>
+          <span class="step"><span class="fr">Étape 1 : profil 2D, Euler</span><span class="en">Step 1: 2D airfoil, Euler</span></span>
+          <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="fig" style="background:#FFFFFF"><img src="img/cfd1-mach.jpg" width="1455" height="794" alt="Distribution du nombre de Mach sur le profil ONERA-D"></div></div>
+        </div>
+        <div>
+          <span class="step"><span class="fr">Étape 2 : même profil, RANS</span><span class="en">Step 2: same airfoil, RANS</span></span>
+          <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="fig" style="background:#FFFFFF"><img src="img/rans-te.jpg" width="1529" height="768" alt="Champ de Mach au bord de fuite, modèle RANS"></div></div>
+        </div>
+      </div>
+      <div>
+        <span class="step"><span class="fr">Étape 3 : aile ONERA M6 en 3D</span><span class="en">Step 3: ONERA M6 wing in 3D</span></span>
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>SU2 / ParaView</span></div>
+          <div class="fig" style="background:#FFFFFF">
+            <img src="img/m6-cp.jpg" width="1448" height="737" alt="Coefficient de pression le long de la corde à 20, 65, 80 et 90 % de la demi-envergure">
+            <span class="pin" style="--x:8%; --y:12%">1</span>
+            <span class="pin" style="--x:93%; --y:72%">2</span>
+            <span class="pin" style="--x:88%; --y:8%">3</span>
+          </div>
+        </div>
+      </div>
+      <ol class="legend">
+        <li data-n="1"><p><b class="fr">Bord d’attaque :</b><b class="en">Leading edge:</b> <span class="fr">forte dépression sur l’extrados.</span><span class="en">strong suction on the upper surface.</span></p></li>
+        <li data-n="2"><p><b class="fr">Bord de fuite :</b><b class="en">Trailing edge:</b> <span class="fr">extrados et intrados se rejoignent.</span><span class="en">upper and lower pressures meet.</span></p></li>
+        <li data-n="3"><p><b class="fr">Quatre sections :</b><b class="en">Four sections:</b> <span class="fr">20, 65, 80 et 90 % de la demi-envergure.</span><span class="en">20, 65, 80 and 90% of the semi-span.</span></p></li>
+      </ol>
+    </div>
+    <div class="prose">
+      <p class="fr">Trois projets enchaînés dans SU2. D’abord le profil supercritique ONERA-D en Euler 2D à Mach 0,84 : maillages grossier, moyen et fin, position de l’onde de choc, Mach critique et Mach de divergence de traînée. Ensuite le même profil en RANS, pour voir ce que la viscosité change. Enfin l’aile ONERA M6 en 3D, où les tourbillons marginaux entrent en jeu.</p>
+      <p class="en">Three linked projects in SU2. First the ONERA-D supercritical airfoil in 2D Euler at Mach 0.84: coarse, medium and fine meshes, shock position, critical Mach and drag divergence Mach. Then the same airfoil in RANS to see what viscosity changes. Finally the ONERA M6 wing in 3D, where tip vortices come into play.</p>
+      <ul class="chips"><li>Mach 0,84</li><li>α = 3°</li><li>Euler</li><li>RANS</li><li>SU2</li><li>ParaView</li></ul>
+      <p><span class="bubble"><span class="fr">Maillage moyen : bon compromis</span><span class="en">Medium mesh: good trade-off</span></span></p>
+      <figure style="margin:0">
+        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="fig"><img src="img/m6.jpg" width="1452" height="748" alt="Coefficient de pression sur l’extrados de l’aile ONERA M6"></div></div>
+        <figcaption class="cap"><b>M6</b><span class="fr">Coefficient de pression sur l’extrados.</span><span class="en">Pressure coefficient on the upper surface.</span></figcaption>
+      </figure>
+      <dl class="meta">
+        <dt><span class="fr">Cours</span><span class="en">Course</span></dt><dd>MGA802, ÉTS</dd>
+        <dt>Date</dt><dd><span class="fr">Automne 2023</span><span class="en">Fall 2023</span></dd>
+        <dt><span class="fr">Équipe</span><span class="en">Team</span></dt><dd><span class="fr">Projet 1 seul ; projets 2 et 3 avec D. Fezeu Kembe et A. Met</span><span class="en">Project 1 alone; projects 2 and 3 with D. Fezeu Kembe and A. Met</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 05 -->
+<article class="wrap sheet" id="p5" aria-labelledby="p5-t">
+  <div class="sheet-head">
+    <span class="num">05</span>
+    <span class="tags"><span class="fr">Mécanique de la rupture / Composites / Fiabilité</span><span class="en">Fracture mechanics / Composites / Reliability</span></span>
+    <h2 id="p5-t"><span class="fr">Fiabilité d’une plaque composite fissurée sous traction</span><span class="en">Reliability of a cracked composite plate in tension</span></h2>
+  </div>
+  <div class="sheet-body">
+    <div class="figs">
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>ABAQUS</span></div>
+        <div class="fig" style="background:#FFFFFF"><img src="img/composite.jpg" width="1058" height="541" alt="Plaque composite entaillée sous traction : contrainte de von Mises et zone de propagation"></div>
+      </div>
+      <div class="two">
+        <div><span class="step"><span class="fr">Effet du matériau</span><span class="en">Material effect</span></span><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="fig" style="background:#FFFFFF"><img src="img/mem-mat.jpg" width="750" height="703" alt="Intégrale J en fonction du temps, bore/époxy et graphite/époxy"></div></div></div>
+        <div><span class="step"><span class="fr">Effet de l’orientation</span><span class="en">Orientation effect</span></span><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="fig" style="background:#FFFFFF"><img src="img/mem-orient.jpg" width="757" height="693" alt="Intégrale J en fonction du temps, orientations 90°/0° et ±45°"></div></div></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="fr">Mon mémoire de master, en binôme. Une plaque composite fissurée, chargée en traction et modélisée par éléments finis. Nous avons suivi l’intégrale J en comparant deux matériaux, deux orientations de fibres et plusieurs épaisseurs, puis estimé la probabilité de défaillance.</p>
+      <p class="en">My master’s thesis, done in a pair. A cracked composite plate in tension, modelled with finite elements. We tracked the J-integral to compare two materials, two fibre orientations and several thicknesses, then estimated the probability of failure.</p>
+      <ol class="legend">
+        <li data-n="1"><p><b class="fr">Matériau :</b><b class="en">Material:</b> <span class="fr">l’écart entre bore/époxy et graphite/époxy grandit avec le temps (0,33 % à 0,16 s).</span><span class="en">the gap between boron/epoxy and graphite/epoxy grows over time (0.33% at 0.16 s).</span></p></li>
+        <li data-n="2"><p><b class="fr">Orientation :</b><b class="en">Orientation:</b> <span class="fr">90°/0° résiste mieux que ±45°.</span><span class="en">90°/0° holds up better than ±45°.</span></p></li>
+        <li data-n="3"><p><b class="fr">Épaisseur :</b><b class="en">Thickness:</b> <span class="fr">plus épais, J plus faible, durée de vie plus longue.</span><span class="en">thicker plate, lower J, longer life.</span></p></li>
+      </ol>
+      <p class="note"><b class="fr">Intégrale J :</b><b class="en">J-integral:</b> <span class="fr">l’énergie disponible pour faire avancer la fissure. Plus elle est faible, plus la fissure reste stable.</span><span class="en">the energy available to drive the crack forward. The lower it is, the more stable the crack.</span></p>
+      <dl class="meta">
+        <dt>Type</dt><dd><span class="fr">Mémoire de master, structures aéronautiques</span><span class="en">Master’s thesis, aircraft structures</span></dd>
+        <dt><span class="fr">Équipe</span><span class="en">Team</span></dt><dd><span class="fr">Avec A. E. Y. Djama, dir. Pr B. Mechab</span><span class="en">With A. E. Y. Djama, supervised by Prof. B. Mechab</span></dd>
+        <dt><span class="fr">Lieu</span><span class="en">Place</span></dt><dd>Université Djillali Liabès</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 06 -->
+<article class="wrap sheet" id="p6" aria-labelledby="p6-t">
+  <div class="sheet-head">
+    <span class="num">06</span>
+    <span class="tags"><span class="fr">Composites / Outillage / Essais</span><span class="en">Composites / Tooling / Testing</span></span>
+    <h2 id="p6-t"><span class="fr">Formage composite par double diaphragme au LIPEC</span><span class="en">Double diaphragm composite forming at LIPEC</span></h2>
+  </div>
+  <div style="margin-top:28px; display:grid; gap:36px">
+    <p class="lede" style="max-width:44em"><span class="fr">Huit mois d’assistanat de recherche au laboratoire des composites de l’ÉTS, avec Hutchinson, Solvay et le Centre technologique en aérospatiale. Le procédé fonctionnait, mais il était lent et le vide n’était pas stable.</span><span class="en">Eight months as a research assistant at the ÉTS composites lab, with Hutchinson, Solvay and the Centre technologique en aérospatiale. The process worked, but it was slow and the vacuum wasn’t stable.</span></p>
+    <div class="flow">
+      <div><b class="fr">Raccords sur mesure</b><b class="en">Custom fittings</b><span>SolidWorks</span></div>
+      <div><b class="fr">Essais sous vide</b><b class="en">Vacuum tests</b><span class="fr">Paramètres clés</span><span class="en">Key parameters</span></div>
+      <div><b class="fr">Analyse d’images</b><b class="en">Image analysis</b><span>Python</span></div>
+      <div><b class="fr">Suivi de la cuisson</b><b class="en">Cure monitoring</b><span>LabVIEW</span></div>
+    </div>
+    <dl class="stats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:28px">
+      <div><dt><span class="fr">Temps de cycle</span><span class="en">Cycle time</span></dt><dd class="big">−70 %</dd></div>
+      <div><dt><span class="fr">Défauts de surface</span><span class="en">Surface defects</span></dt><dd class="big">−30 %</dd></div>
+      <div><dt><span class="fr">Précision de mesure</span><span class="en">Measurement precision</span></dt><dd class="big">+40 %</dd></div>
+    </dl>
+  </div>
+</article>
+
+<!-- PARCOURS -->
+<section class="wrap section" id="parcours" aria-labelledby="tl-t">
+  <h2 id="tl-t"><span class="fr">Parcours</span><span class="en">Background</span></h2>
+  <div class="tl">
+    <div class="row"><span class="y">2025 –</span><div><h3><span class="fr">Coordonnateur des opérations d’expédition</span><span class="en">Shipping Operations Coordinator</span></h3><p>Xerox, Montréal</p></div><span class="k"><span class="fr">Emploi</span><span class="en">Work</span></span></div>
+    <div class="row"><span class="y">2024</span><div><h3><span class="fr">Assistant de recherche, procédés composites</span><span class="en">Research Assistant, composite processes</span></h3><p>LIPEC, ÉTS · Hutchinson, Solvay, CTA</p></div><span class="k"><span class="fr">Recherche</span><span class="en">Research</span></span></div>
+    <div class="row"><span class="y">2022 – 24</span><div><h3><span class="fr">M.Ing., génie aérospatial – conception et fabrication</span><span class="en">M.Eng., aerospace engineering – design and manufacturing</span></h3><p><span class="fr">ÉTS, avec des cours à Polytechnique et Concordia</span><span class="en">ÉTS, with courses at Polytechnique and Concordia</span></p></div><span class="k"><span class="fr">Formation</span><span class="en">Education</span></span></div>
+    <div class="row"><span class="y">2020</span><div><h3><span class="fr">Stage, dessinateur et planificateur de maintenance</span><span class="en">Internship, draftsman and maintenance planner</span></h3><p><span class="fr">LafargeHolcim, Algérie · SAP PM/MM</span><span class="en">LafargeHolcim, Algeria · SAP PM/MM</span></p></div><span class="k"><span class="fr">Stage</span><span class="en">Internship</span></span></div>
+    <div class="row"><span class="y">2020</span><div><h3><span class="fr">DESS, génie aérospatial (structures aéronautiques)</span><span class="en">Graduate diploma, aerospace engineering (aircraft structures)</span></h3><p>Université Djillali Liabès</p></div><span class="k"><span class="fr">Formation</span><span class="en">Education</span></span></div>
+    <div class="row"><span class="y">2018</span><div><h3><span class="fr">Stage en assemblage et entretien d’aéronefs</span><span class="en">Aircraft assembly and maintenance internship</span></h3><p><span class="fr">Aérodrome de Sidi Bel Abbès, Algérie</span><span class="en">Sidi Bel Abbès Aerodrome, Algeria</span></p></div><span class="k"><span class="fr">Stage</span><span class="en">Internship</span></span></div>
+    <div class="row"><span class="y">2018</span><div><h3><span class="fr">Baccalauréat en génie aérospatial</span><span class="en">Bachelor’s in aerospace engineering</span></h3><p><span class="fr">Université Djillali Liabès · club scientifique INTERSTELLAR</span><span class="en">Université Djillali Liabès · INTERSTELLAR science club</span></p></div><span class="k"><span class="fr">Formation</span><span class="en">Education</span></span></div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section class="wrap section" id="competences" aria-labelledby="sk-t">
+  <h2 id="sk-t"><span class="fr">Compétences</span><span class="en">Skills</span></h2>
+  <div class="grid4">
+    <div><h3><span class="fr">Analyse structurale</span><span class="en">Stress analysis</span></h3><p>Nastran, Patran, NASGRO, HyperMesh, OptiStruct, ABAQUS, Ansys. <span class="fr">Statique, dynamique, fatigue, tolérance aux dommages.</span><span class="en">Static, dynamic, fatigue, damage tolerance.</span></p></div>
+    <div><h3><span class="fr">CAO et PLM</span><span class="en">CAD and PLM</span></h3><p>CATIA V5, Siemens NX, SolidWorks, 3DEXPERIENCE, AutoCAD, Teamcenter, ENOVIA.</p></div>
+    <div><h3><span class="fr">Aérodynamique</span><span class="en">Aerodynamics</span></h3><p>SU2, ParaView. Euler, RANS, <span class="fr">études de maillage.</span><span class="en">mesh studies.</span></p></div>
+    <div><h3><span class="fr">Programmation et essais</span><span class="en">Programming and testing</span></h3><p>Python, MATLAB, Simulink, LabVIEW, C/C++.</p></div>
+  </div>
+  <ul class="certs">
+    <li>3DEXPERIENCE Mechanical Designer, Structural Designer, Collaborative Business &amp; Industry Innovator Associate<span>Dassault Systèmes</span></li>
+    <li>NX Design Certified Associate, Teamcenter X Certified Associate<span>Siemens</span></li>
+    <li>OptiStruct Professional Specialist, HyperMesh for FEA Associate Specialist<span>Altair</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono" style="opacity:.75">Contact</p>
+    <h2 style="margin-top:14px"><span class="fr">Je cherche un premier poste en analyse structurale ou en conception.</span><span class="en">I’m looking for a first role in stress analysis or design.</span></h2>
+    <dl class="rows">
+      <div><dt><span class="fr">Courriel</span><span class="en">Email</span></dt><dd id="v-mail">mehdinaghbal@gmail.com</dd><button type="button" class="copy" id="c-mail" data-t="v-mail"><span class="fr">Copier</span><span class="en">Copy</span></button></div>
+      <div><dt><span class="fr">Téléphone</span><span class="en">Phone</span></dt><dd id="v-tel">438-528-3529</dd><button type="button" class="copy" id="c-tel" data-t="v-tel"><span class="fr">Copier</span><span class="en">Copy</span></button></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/elmehdinaghbal">linkedin.com/in/elmehdinaghbal</a></dd><span></span></div>
+    </dl>
+    <div class="foot"><span>El Mehdi Naghbal · Montréal (Québec)</span><span class="fr">Figures tirées de mes rapports de projet</span><span class="en">Figures from my project reports</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.getElementById('btn-fr').setAttribute('aria-pressed', l==='fr');
+    document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+    try{ localStorage.setItem('emn-lang', l); }catch(e){}
+  }
+  var saved='fr';
+  try{ saved=localStorage.getItem('emn-lang')||'fr'; }catch(e){}
+  setLang(saved==='en'?'en':'fr');
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-l')); });
+  });
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el=document.getElementById(btn.getAttribute('data-t'));
+      var txt=el.textContent.trim();
+      var done=function(){ var fr=btn.querySelector('.fr'), en=btn.querySelector('.en'); fr.textContent='Copié'; en.textContent='Copied'; setTimeout(function(){ fr.textContent='Copier'; en.textContent='Copy'; },1600); };
+      var select=function(){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, select);
+      } else { select(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
