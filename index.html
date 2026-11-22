@@ -184,10 +184,123 @@ td.r, th.r{text-align:right}
 .copy:hover{border-color:var(--paper)}
 .foot{margin-top:64px; padding-top:16px; border-top:1px solid color-mix(in srgb, var(--paper) 25%, transparent); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:var(--mono); font-size:12px; opacity:.75}
 @media (max-width:520px){ .contact .rows div{grid-template-columns:1fr auto} .contact .rows dt{grid-column:1 / -1} }
+
+/* ---------- motion & interaction ---------- */
+.progress{position:fixed; top:0; left:0; height:3px; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0); z-index:60; pointer-events:none}
+.js .rv{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1; transform:none}
+.hero h1 .ln{display:block; overflow:hidden}
+.js .hero h1 .ln > span{display:inline-block; transform:translateY(105%); transition:transform 1s cubic-bezier(.2,.8,.2,1); transition-delay:var(--d,0s)}
+.js .hero h1.go .ln > span{transform:none}
+.hero h1 .ln, .hero h1 .ln > span{color:var(--ink)}
+.hero h1 .ln > span.dot{color:var(--accent)}
+.hero h1 .ln{padding-bottom:.16em; margin-bottom:-.16em}
+.hero-fig .frame{transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1); will-change:transform}
+.hero-fig .fig{overflow:hidden}
+.scan{position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--accent) 35%, transparent) 48%, transparent 52%); transform:translateX(-100%)}
+.hero-fig.in .scan{animation:scan 2.2s .4s cubic-bezier(.5,0,.3,1) 1 forwards}
+@keyframes scan{to{transform:translateX(100%)}}
+.cross{position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; pointer-events:none; opacity:0; transition:opacity .2s}
+.cross::before,.cross::after{content:""; position:absolute; background:#fff; mix-blend-mode:difference}
+.cross::before{left:10px; top:0; width:1.5px; height:22px} .cross::after{top:10px; left:0; height:1.5px; width:22px}
+.coord{position:absolute; right:10px; bottom:8px; font-family:var(--mono); font-size:11px; color:#fff; background:rgba(0,0,0,.45); padding:2px 7px; border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none}
+.hero-fig .fig:hover .cross, .hero-fig .fig:hover .coord{opacity:1}
+/* pins */
+.pin{cursor:pointer; transition:transform .25s cubic-bezier(.3,1.6,.5,1), background .2s, color .2s; z-index:2}
+.pin::after{content:""; position:absolute; inset:-1.5px; border-radius:50%; border:2px solid #fff; opacity:0}
+.js .fig .pin{transform:scale(0)}
+.js .fig.in .pin{transform:scale(1); transition-delay:calc(var(--i,0) * 90ms + .2s)}
+.fig.in .pin::after{animation:ping 1.8s calc(var(--i,0) * 90ms + .5s) 2 ease-out}
+@keyframes ping{0%{transform:scale(1); opacity:.9}100%{transform:scale(2.2); opacity:0}}
+.pin.on, .pin:hover, .pin:focus-visible{background:var(--accent); color:#fff; border-color:#fff; transform:scale(1.18)!important}
+.legend li{transition:background .2s, transform .2s; border-radius:10px; margin:-4px; padding:4px}
+.legend li.on{background:color-mix(in srgb, var(--accent) 12%, transparent); transform:translateX(4px)}
+.legend li.on::before{background:var(--accent); color:#fff; border-color:var(--accent)}
+.legend li{cursor:default}
+.tip{position:absolute; z-index:5; max-width:240px; background:var(--ink); color:var(--paper); font-size:13px; line-height:1.4; padding:8px 11px; border-radius:10px; pointer-events:none; opacity:0; transform:translate(-50%, calc(-100% - 18px)) scale(.96); transition:opacity .18s, transform .18s}
+.tip.show{opacity:1; transform:translate(-50%, calc(-100% - 22px)) scale(1)}
+.tip b{color:var(--paper)}
+/* charts draw */
+.js svg.chart .crv{stroke-dasharray:var(--len,1000); stroke-dashoffset:var(--len,1000); transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)}
+.js svg.chart.in .crv{stroke-dashoffset:0}
+.js svg.chart .dot{opacity:0; transition:opacity .4s 1.8s}
+.js svg.chart.in .dot{opacity:1}
+.js svg.chart .env{opacity:0; transition:opacity 1s .3s}
+.js svg.chart.in .env{opacity:1}
+.chart-probe{pointer-events:none}
+.chart-probe line{stroke:var(--accent); stroke-width:1}
+.chart-probe circle{fill:var(--accent)}
+.chart-probe text{fill:var(--accent)!important; font-weight:600; font-size:11.5px!important}
+.js .bars i::before{transform:scaleX(0); transform-origin:0 50%; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.js .bars.in i::before{transform:scaleX(1)}
+/* misc hover */
+.frame{transition:box-shadow .3s, transform .3s}
+.figs .frame:hover{box-shadow:6px 6px 0 var(--ink); transform:translate(-3px,-3px)}
+.index li a{position:relative; transition:padding .3s}
+.index li a::after{content:"→"; position:absolute; right:0; top:50%; transform:translate(-10px,-50%); opacity:0; transition:.3s; color:var(--accent); font-size:20px}
+@media (hover:hover){ .index li a:hover{padding-left:10px} }
+.chips li{transition:transform .2s, background .2s, color .2s}
+.chips li:hover{transform:translateY(-3px) rotate(-2deg); background:var(--ink); color:var(--paper)}
+.links a.cur{color:var(--accent)}
+.rive-slot{margin-top:40px; border:1.5px solid var(--ink); border-radius:12px; overflow:hidden; background:var(--panel)}
+.rive-slot canvas{display:block; width:100%; height:auto; aspect-ratio:12/5}
+@media (prefers-reduced-motion: reduce){
+  .js .rv,.js .hero h1 .ln > span,.js .fig .pin,.js svg.chart .crv,.js svg.chart .dot,.js .bars i::before{transition:none!important; transform:none!important; opacity:1!important; stroke-dashoffset:0!important}
+  .hero-fig.in .scan,.fig.in .pin::after{animation:none}
+  .hero-fig .frame{transform:none!important}
+}
+
+/* aircraft view switcher */
+.viewer .vtabs-bar{height:auto; min-height:22px; padding:0 0 0 10px; gap:6px}
+.vtabs{display:flex; margin-left:8px; align-self:stretch; overflow-x:auto; scrollbar-width:none}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs button{position:relative; font:inherit; font-family:var(--mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:none; border:0; border-left:1.5px solid var(--ink); padding:10px 16px; min-height:40px; cursor:pointer; display:flex; gap:8px; align-items:center; white-space:nowrap; transition:color .2s, background .2s}
+.vtabs button:last-child{border-right:1.5px solid var(--ink)}
+.vtabs button:hover{color:var(--ink)}
+.vtabs button[aria-selected="true"]{color:var(--paper); background:var(--ink)}
+.viewer .vtabs button span{margin:0; color:inherit; font:inherit}
+.vtabs .vn{opacity:.6}
+.vtabs .vbar{position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%}
+.viewer.playing .vtabs button[aria-selected="true"] .vbar{animation:vprog var(--dur,4.5s) linear forwards}
+.viewer.paused .vtabs .vbar{animation-play-state:paused!important}
+@keyframes vprog{to{transform:scaleX(1)}}
+.viewer .vtabs-bar > span{padding-right:10px}
+.stage{aspect-ratio:16/10; background:linear-gradient(#3A396C 0 55%, #96959F 100%); touch-action:pan-y}
+.stage .view{position:absolute; inset:0; clip-path:inset(0 0 0 100%); transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.stage .view[hidden]{display:block!important; visibility:hidden}
+.stage .view.on{clip-path:inset(0 0 0 0); z-index:1; visibility:visible}
+.stage .view.out{clip-path:inset(0 0 0 0); z-index:0; visibility:visible}
+.stage .view.back{clip-path:inset(0 100% 0 0)}
+.stage .view.back.on{clip-path:inset(0 0 0 0)}
+.stage .view img{width:100%; height:100%; object-fit:cover; transform:scale(1.06); transition:transform 1.4s cubic-bezier(.2,.7,.2,1), filter .9s}
+.stage .view.on img{transform:scale(1)}
+.stage .view.out img{transform:scale(.97); filter:brightness(.6)}
+.stage .scan{z-index:3}
+.stage.sweep .scan{animation:scan 1s cubic-bezier(.7,0,.2,1) 1}
+.stage .cross,.stage .coord{z-index:4}
+.vnav{position:absolute; top:50%; z-index:5; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1.5px solid #fff; background:rgba(20,20,20,.35); color:#fff; font-size:24px; line-height:1; cursor:pointer; display:grid; place-items:center; opacity:0; transition:opacity .2s, background .2s}
+.vnav.prev{left:14px} .vnav.next{right:14px}
+.stage:hover .vnav, .vnav:focus-visible{opacity:1}
+.vnav:hover{background:var(--accent); border-color:var(--accent)}
+@media (hover:none){ .vnav{opacity:.85} }
+.vfoot{display:flex; align-items:center; gap:16px; border-top:1.5px solid var(--ink); padding:12px 14px; background:var(--panel)}
+.vdims{flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0}
+.vdims[hidden]{display:none}
+.vdims dt{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.vdims dd{margin:0; white-space:nowrap; font-family:var(--display); font-size:clamp(18px,2.4vw,26px); font-weight:600; font-variant-numeric:tabular-nums}
+.vdims.on div{animation:vup .6s cubic-bezier(.2,.7,.2,1) both}
+.vdims.on div:nth-child(2){animation-delay:.08s} .vdims.on div:nth-child(3){animation-delay:.16s}
+@keyframes vup{from{opacity:0; transform:translateY(10px)}}
+.vplay{font:inherit; font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; border:1.5px solid var(--ink); border-radius:999px; background:none; color:var(--ink); padding:8px 14px; min-height:36px; cursor:pointer}
+.vplay:hover{background:var(--ink); color:var(--paper)}
+@media (max-width:640px){ .vtabs button{padding:10px 11px} .vtabs .vn{display:none} .viewer .vtabs-bar > i, .viewer .vtabs-bar > span{display:none} .vtabs{margin-left:0} .vfoot{flex-wrap:wrap} .vdims{flex-basis:100%; gap:8px} .vdims dd{font-size:17px} .vplay{margin-left:auto} }
+@media (prefers-reduced-motion: reduce){ .stage .view, .stage .view img{transition:none!important} .vtabs .vbar{display:none} .vdims.on div{animation:none} }
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
+<div class="progress" aria-hidden="true"></div>
 
 
 <header class="top">
@@ -209,7 +322,7 @@ td.r, th.r{text-align:right}
 <main id="top">
 <section class="wrap hero">
   <p class="mono muted"><span class="fr">Portfolio · Génie aérospatial · Montréal</span><span class="en">Portfolio · Aerospace engineering · Montréal</span></p>
-  <h1 style="margin-top:18px">El Mehdi<br>Naghbal<span>.</span></h1>
+  <h1 style="margin-top:18px" aria-label="El Mehdi Naghbal"><span class="ln" aria-hidden="true"><span style="--d:.1s">El Mehdi</span></span><span class="ln" aria-hidden="true"><span style="--d:.25s">Naghbal</span><span class="dot" style="--d:.45s">.</span></span></h1>
   <div class="hero-grid">
     <p class="lede"><span class="fr">Diplômé en génie aérospatial (M.Ing., ÉTS) et CPI. Je travaille sur des structures qui doivent tenir, voler et se fabriquer : éléments finis, fatigue, composites et conception.</span><span class="en">Aerospace engineering graduate (M.Eng., ÉTS) and CPI. I work on structures that have to hold, fly and be built: finite elements, fatigue, composites and design.</span></p>
     <dl class="titleblock">
@@ -219,12 +332,18 @@ td.r, th.r{text-align:right}
       <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd>FR · EN · AR</dd></div>
     </dl>
   </div>
-  <figure class="hero-fig" style="margin-inline:0">
+  <div class="rive-slot" hidden><canvas id="rive-canvas" width="1200" height="500" aria-label="Animation"></canvas></div>
+  <figure class="hero-fig viewer" style="margin-inline:0">
     <div class="frame">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>CATIA V5</span></div>
-      <div class="fig purple"><img src="img/cargo-3vues.jpg" width="1510" height="1060" alt="Avion-cargo conçu en équipe, vues de dessus, de face, de côté et perspective"></div>
+      <div class="bar vtabs-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+        <div class="vtabs" role="tablist" aria-label="Vues de l’avion / Aircraft views"><button type="button" role="tab" id="vt-top" aria-controls="vp-top" aria-selected="true" tabindex="0" data-v="0"><span class="vn">01</span><span class="fr">Dessus</span><span class="en">Top</span><i class="vbar" aria-hidden="true"></i></button><button type="button" role="tab" id="vt-persp" aria-controls="vp-persp" aria-selected="false" tabindex="-1" data-v="1"><span class="vn">02</span><span class="fr">Perspective</span><span class="en">Perspective</span><i class="vbar" aria-hidden="true"></i></button><button type="button" role="tab" id="vt-front" aria-controls="vp-front" aria-selected="false" tabindex="-1" data-v="2"><span class="vn">03</span><span class="fr">Face</span><span class="en">Front</span><i class="vbar" aria-hidden="true"></i></button><button type="button" role="tab" id="vt-side" aria-controls="vp-side" aria-selected="false" tabindex="-1" data-v="3"><span class="vn">04</span><span class="fr">Côté</span><span class="en">Side</span><i class="vbar" aria-hidden="true"></i></button></div>
+        <span>CATIA V5</span></div>
+      <div class="fig purple stage"><div class="view on" role="tabpanel" id="vp-top" aria-labelledby="vt-top"><img src="img/plane-top.jpg" width="1600" height="1000" alt="Vue de dessus avec cotes : envergure 194,68 pi, flèche 33°"></div><div class="view" role="tabpanel" id="vp-persp" aria-labelledby="vt-persp" hidden><img src="img/plane-persp.jpg" width="1600" height="1000" alt="Vue en perspective de l’avion-cargo" loading="lazy"></div><div class="view" role="tabpanel" id="vp-front" aria-labelledby="vt-front" hidden><img src="img/plane-front.jpg" width="1600" height="1000" alt="Vue de face avec cotes : hauteur 60,95 pi, fuselage de 18 pi de diamètre" loading="lazy"></div><div class="view" role="tabpanel" id="vp-side" aria-labelledby="vt-side" hidden><img src="img/plane-side.jpg" width="1600" height="1000" alt="Vue de côté avec cotes : longueur 190 pi, empattement 70,22 pi" loading="lazy"></div><span class="scan" aria-hidden="true"></span><span class="cross" aria-hidden="true"></span><span class="coord" aria-hidden="true">x 0 · y 0</span>
+        <button type="button" class="vnav prev" aria-label="Vue précédente / Previous view">‹</button><button type="button" class="vnav next" aria-label="Vue suivante / Next view">›</button>
+      </div>
+      <div class="vfoot"><dl class="vdims on" data-v="0"><div><dt><span class="fr">Envergure</span><span class="en">Span</span></dt><dd><span class="fr">194,68 pi</span><span class="en">194.68 ft</span></dd></div><div><dt><span class="fr">Flèche</span><span class="en">Sweep</span></dt><dd><span class="fr">33°</span><span class="en">33°</span></dd></div><div><dt><span class="fr">Empennage</span><span class="en">Tailplane</span></dt><dd><span class="fr">63,91 pi</span><span class="en">63.91 ft</span></dd></div></dl><dl class="vdims" data-v="1" hidden><div><dt><span class="fr">Longueur</span><span class="en">Length</span></dt><dd><span class="fr">190 pi</span><span class="en">190 ft</span></dd></div><div><dt><span class="fr">Envergure</span><span class="en">Span</span></dt><dd><span class="fr">194,68 pi</span><span class="en">194.68 ft</span></dd></div><div><dt><span class="fr">Hauteur</span><span class="en">Height</span></dt><dd><span class="fr">60,95 pi</span><span class="en">60.95 ft</span></dd></div></dl><dl class="vdims" data-v="2" hidden><div><dt><span class="fr">Hauteur</span><span class="en">Height</span></dt><dd><span class="fr">60,95 pi</span><span class="en">60.95 ft</span></dd></div><div><dt><span class="fr">Fuselage</span><span class="en">Fuselage</span></dt><dd><span class="fr">Ø 18 pi</span><span class="en">Ø 18 ft</span></dd></div><div><dt><span class="fr">Voie</span><span class="en">Track</span></dt><dd><span class="fr">30 pi</span><span class="en">30 ft</span></dd></div></dl><dl class="vdims" data-v="3" hidden><div><dt><span class="fr">Longueur</span><span class="en">Length</span></dt><dd><span class="fr">190 pi</span><span class="en">190 ft</span></dd></div><div><dt><span class="fr">Empattement</span><span class="en">Wheelbase</span></dt><dd><span class="fr">70,22 pi</span><span class="en">70.22 ft</span></dd></div><div><dt><span class="fr">Dérive</span><span class="en">Fin sweep</span></dt><dd><span class="fr">40°</span><span class="en">40°</span></dd></div></dl><button type="button" class="vplay" aria-pressed="true"><span class="fr">Pause</span><span class="en">Pause</span></button></div>
     </div>
-    <figcaption class="cap"><b>Fig. 01</b><span class="fr">Avion-cargo long-courrier, vues à l’échelle. ÉTS, MEC671, 2023.</span><span class="en">Long-range cargo aircraft, scaled views. ÉTS, MEC671, 2023.</span></figcaption>
+    <figcaption class="cap"><b>Fig. 01</b><span class="fr">Avion-cargo long-courrier conçu en équipe, quatre vues à l’échelle. Cliquez sur une vue ou utilisez les flèches. ÉTS, MEC671, 2023.</span><span class="en">Long-range cargo aircraft designed as a team, four scaled views. Click a view or use the arrows. ÉTS, MEC671, 2023.</span></figcaption>
   </figure>
 </section>
 
@@ -640,5 +759,230 @@ td.r, th.r{text-align:right}
 })();
 </script>
 
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q));};
+
+  /* hero title */
+  requestAnimationFrame(function(){ setTimeout(function(){ var h=document.querySelector('.hero h1'); if(h) h.classList.add('go'); },60); });
+
+  /* reveal targets */
+  $$('.sheet-head, .sheet-body > *, .tl .row, .grid4 > div, .certs li, .index li, .hero-grid > *, .flow > div, .section h2').forEach(function(el,i){
+    el.classList.add('rv');
+    var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty('--d', Math.min(sib,6)*0.07+'s');
+  });
+  $$('.fig').forEach(function(f){ $$('.pin',f).forEach(function(p,i){ p.style.setProperty('--i',i); }); });
+  $$('svg.chart').forEach(function(svg){
+    $$('.crv',svg).forEach(function(c){ try{ var L=Math.ceil(c.getTotalLength()); c.style.setProperty('--len',L); }catch(e){} });
+  });
+  $$('.bars').forEach(function(b){ $$('i',b).forEach(function(i,k){ i.style.setProperty('--d', k*0.12+'s'); }); });
+
+  /* counters */
+  var counters=[];
+  $$('.stats dd span, .stats dd, .big').forEach(function(el){
+    if(el.children.length && el.tagName==='DD' && el.querySelector('span')) return;
+    var t=el.textContent, m=t.match(/([−+-]?)(\d+(?:[\s  ]\d{3})*)([.,]\d+)?/);
+    if(!m) return;
+    var sep=m[3]?m[3][0]:'', dec=m[3]?m[3].length-1:0;
+    var target=parseFloat(m[2].replace(/[\s  ]/g,'')+(m[3]?'.'+m[3].slice(1):''));
+    if(!isFinite(target)||target===0) return;
+    counters.push({el:el,pre:t.slice(0,m.index)+m[1],post:t.slice(m.index+m[0].length),target:target,dec:dec,sep:sep,grp:/\d[\s  ]\d/.test(m[2])?m[2].match(/[\s  ]/)[0]:'',done:false});
+  });
+  function fmt(c,v){
+    var s=v.toFixed(c.dec), parts=s.split('.');
+    if(c.grp) parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,c.grp);
+    return parts[0]+(c.dec?c.sep+parts[1]:'');
+  }
+  function runCounter(c){
+    if(c.done) return; c.done=true;
+    if(reduce) return;
+    var t0=null, D=1400;
+    function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/D), e=1-Math.pow(1-k,3);
+      c.el.textContent=c.pre+fmt(c,c.target*e)+c.post; if(k<1) requestAnimationFrame(step); }
+    c.el.textContent=c.pre+fmt(c,0)+c.post; requestAnimationFrame(step);
+  }
+
+  /* observer */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target; el.classList.add('in');
+      counters.forEach(function(c){ if(el.contains(c.el)) runCounter(c); });
+      io.unobserve(el);
+    });
+  },{threshold:.18, rootMargin:'0px 0px -6% 0px'});
+  $$('.rv, .fig, svg.chart, .bars, .hero-fig, .stats, .big').forEach(function(el){ io.observe(el); });
+
+  /* pins ↔ legend + tooltip */
+  $$('article.sheet, section.hero').forEach(function(sec){
+    var figs=$$('.fig',sec).filter(function(f){return f.querySelector('.pin');});
+    var legends=$$('ol.legend',sec);
+    figs.forEach(function(fig,fi){
+      var lg=legends[Math.min(fi,legends.length-1)]; if(!lg) return;
+      var items=$$('li',lg), pins=$$('.pin',fig);
+      var tip=document.createElement('div'); tip.className='tip'; tip.setAttribute('role','tooltip'); fig.appendChild(tip);
+      function on(n,show){
+        pins.forEach(function(p){p.classList.toggle('on',p.textContent.trim()===String(n));});
+        items.forEach(function(li){li.classList.toggle('on',li.getAttribute('data-n')===String(n));});
+        var pin=pins.filter(function(p){return p.textContent.trim()===String(n);})[0];
+        var li=items.filter(function(l){return l.getAttribute('data-n')===String(n);})[0];
+        if(show && pin && li){
+          var lang=document.documentElement.getAttribute('data-lang')||'fr';
+          var clone=li.querySelector('p').cloneNode(true);
+          $$(lang==='fr'?'.en':'.fr',clone).forEach(function(x){x.remove();});
+          tip.innerHTML=clone.innerHTML;
+          var fw=fig.clientWidth, px=parseFloat(pin.style.getPropertyValue('--x'))/100*fw, py=parseFloat(pin.style.getPropertyValue('--y'))/100*fig.clientHeight;
+          var half=Math.min(120, fw/2-8); tip.style.maxWidth=(half*2)+'px';
+          tip.style.left=Math.max(half+8, Math.min(fw-half-8, px))+'px'; tip.style.top=Math.max(py, 70)+'px';
+          tip.classList.add('show');
+        }
+      }
+      function off(){ pins.concat(items).forEach(function(x){x.classList.remove('on');}); tip.classList.remove('show'); }
+      pins.forEach(function(p){
+        var n=p.textContent.trim(); p.tabIndex=0; p.setAttribute('role','button');
+        p.setAttribute('aria-label','Repère '+n);
+        p.addEventListener('mouseenter',function(){on(n,true);});
+        p.addEventListener('focus',function(){on(n,true);});
+        p.addEventListener('click',function(){on(n,true);});
+        p.addEventListener('mouseleave',off); p.addEventListener('blur',off);
+      });
+      items.forEach(function(li){
+        var n=li.getAttribute('data-n');
+        li.addEventListener('mouseenter',function(){on(n,false);});
+        li.addEventListener('mouseleave',off);
+      });
+    });
+  });
+
+  /* chart probe: hover crack curve */
+  $$('svg.chart').forEach(function(svg){
+    var crv=svg.querySelector('polyline.crv'); if(!crv) return;
+    var pts=crv.getAttribute('points').trim().split(/\s+/).map(function(p){var a=p.split(',');return [+a[0],+a[1]];});
+    var x0=pts[0][0], x1=pts[pts.length-1][0];
+    var ns='http://www.w3.org/2000/svg', g=document.createElementNS(ns,'g'); g.setAttribute('class','chart-probe'); g.style.opacity=0;
+    var ln=document.createElementNS(ns,'line'), dot=document.createElementNS(ns,'circle'), tx=document.createElementNS(ns,'text');
+    dot.setAttribute('r',4); g.appendChild(ln); g.appendChild(dot); g.appendChild(tx); svg.appendChild(g);
+    /* axis mapping read from the tick labels in the chart */
+    var isCrack=/0,05|0\.05/.test(svg.textContent);
+    function val(x,y){
+      if(isCrack){ var fl=(x-52)/(320-52)*1e6, a=0.05+(170-7.1-y)/(162.9-21)*0.20;
+        var fr=document.documentElement.getAttribute('data-lang')!=='en';
+        var f=Math.round(fl/1000)*1000;
+        return (fr? f.toLocaleString('fr-CA')+' vols · '+a.toFixed(3).replace('.',',')+' po' : f.toLocaleString('en-CA')+' flights · '+a.toFixed(3)+' in'); }
+      return '';
+    }
+    svg.addEventListener('pointermove',function(ev){
+      var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+      var x=(ev.clientX-r.left)/r.width*vb.width; if(x<x0||x>x1){g.style.opacity=0;return;}
+      var i=1; while(i<pts.length-1 && pts[i][0]<x) i++;
+      var a=pts[i-1], b=pts[i], t=(x-a[0])/(b[0]-a[0]||1), y=a[1]+(b[1]-a[1])*t;
+      ln.setAttribute('x1',x); ln.setAttribute('x2',x); ln.setAttribute('y1',14); ln.setAttribute('y2',170);
+      dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+      var label=val(x,y); tx.textContent=label;
+      tx.setAttribute('x', x>200? x-8 : x+8); tx.setAttribute('text-anchor', x>200?'end':'start'); tx.setAttribute('y', Math.max(30,y-12));
+      g.style.opacity=label?1:0;
+    });
+    svg.addEventListener('pointerleave',function(){g.style.opacity=0;});
+  });
+
+
+  /* aircraft view switcher */
+  (function(){
+    var v=document.querySelector('.viewer'); if(!v) return;
+    var tabs=$$('.vtabs [role=tab]',v), views=$$('.stage .view',v), dims=$$('.vdims',v), stage=v.querySelector('.stage'), play=v.querySelector('.vplay');
+    var cur=0, timer=null, DUR=4500, auto=!reduce, visible=false, hovering=false;
+    v.style.setProperty('--dur',DUR+'ms');
+    function show(n,dir){
+      n=(n+views.length)%views.length; if(n===cur) return;
+      var back = dir!==undefined ? dir<0 : n<cur;
+      views.forEach(function(el,i){ el.classList.remove('out','back'); if(i!==cur && i!==n){ el.classList.remove('on'); el.hidden=true; } });
+      var old=views[cur], nw=views[n];
+      old.classList.remove('on'); old.classList.add('out');
+      nw.hidden=false; if(back) nw.classList.add('back');
+      void nw.offsetWidth; nw.classList.add('on');
+      setTimeout(function(){ if(!old.classList.contains('on')){ old.classList.remove('out'); old.hidden=true; } },950);
+      stage.classList.remove('sweep'); void stage.offsetWidth; stage.classList.add('sweep');
+      tabs.forEach(function(t,i){ t.setAttribute('aria-selected',i===n); t.tabIndex=i===n?0:-1; });
+      dims.forEach(function(d,i){ d.hidden=i!==n; d.classList.toggle('on',i===n); });
+      cur=n; schedule();
+    }
+    function schedule(){
+      clearTimeout(timer);
+      var running=auto && visible && !hovering && !document.hidden;
+      v.classList.toggle('playing',auto); v.classList.toggle('paused',auto && !running);
+      if(running){
+        var t=tabs[cur].querySelector('.vbar'); t.style.animation='none'; void t.offsetWidth; t.style.animation='';
+        timer=setTimeout(function(){ show(cur+1,1); },DUR);
+      }
+    }
+    function stopAuto(){ auto=false; play.setAttribute('aria-pressed','false'); setPlayLabel(); schedule(); }
+    function setPlayLabel(){ play.querySelector('.fr').textContent=auto?'Pause':'Lecture'; play.querySelector('.en').textContent=auto?'Pause':'Play'; }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){ stopAuto(); show(i); });
+      t.addEventListener('keydown',function(e){
+        var k=e.key, n=null; if(k==='ArrowRight') n=cur+1; else if(k==='ArrowLeft') n=cur-1; else if(k==='Home') n=0; else if(k==='End') n=views.length-1;
+        if(n!==null){ e.preventDefault(); stopAuto(); show(n, k==='ArrowLeft'?-1:1); tabs[cur].focus(); }
+      });
+    });
+    v.querySelector('.vnav.prev').addEventListener('click',function(){ stopAuto(); show(cur-1,-1); });
+    v.querySelector('.vnav.next').addEventListener('click',function(){ stopAuto(); show(cur+1,1); });
+    play.addEventListener('click',function(){ auto=!auto; play.setAttribute('aria-pressed',auto); setPlayLabel(); if(auto) show(cur+1,1); else schedule(); });
+    var sx=null; stage.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') sx=e.clientX; });
+    stage.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40){ stopAuto(); show(cur+(dx<0?1:-1), dx<0?1:-1); } });
+    stage.addEventListener('mouseenter',function(){ hovering=true; schedule(); });
+    stage.addEventListener('mouseleave',function(){ hovering=false; schedule(); });
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; schedule(); },{threshold:.4}).observe(v);
+    document.addEventListener('visibilitychange',schedule);
+    if(!auto){ play.setAttribute('aria-pressed','false'); setPlayLabel(); }
+  })();
+  /* hero figure: tilt + crosshair */
+  var hf=document.querySelector('.hero-fig'), frame=hf&&hf.querySelector('.frame'), fig=hf&&hf.querySelector('.fig');
+  if(fig && !reduce){
+    var cross=fig.querySelector('.cross'), coord=fig.querySelector('.coord');
+    fig.addEventListener('pointermove',function(e){
+      var r=fig.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      frame.style.transform='perspective(1200px) rotateY('+((px-.5)*5).toFixed(2)+'deg) rotateX('+((.5-py)*4).toFixed(2)+'deg)';
+      cross.style.left=(px*100)+'%'; cross.style.top=(py*100)+'%';
+      coord.textContent='x '+Math.round(px*1600)+' · y '+Math.round(py*1000);
+    });
+    fig.addEventListener('pointerleave',function(){ frame.style.transform=''; });
+  }
+
+  /* scroll progress + current nav */
+  var bar=document.querySelector('.progress'), links=$$('.links a'), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<innerHeight*.35) cur=i; });
+    links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+    ticking=false;
+  }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+  onScroll();
+
+  /* Rive: drop a file at img/hero.riv and it plays here automatically */
+  var slot=document.querySelector('.rive-slot');
+  if(slot && location.protocol!=='file:'){
+    fetch('img/hero.riv',{method:'HEAD'}).then(function(r){
+      if(!r.ok) return;
+      var sc=document.createElement('script');
+      sc.src='https://unpkg.com/@rive-app/canvas@2.21.6';
+      sc.onload=function(){
+        slot.hidden=false;
+        var cv=document.getElementById('rive-canvas');
+        var sm=slot.getAttribute('data-state-machine');
+        var opts={src:'img/hero.riv', canvas:cv, autoplay:true, onLoad:function(){ inst.resizeDrawingSurfaceToCanvas(); }};
+        if(sm) opts.stateMachines=sm;
+        var inst=new rive.Rive(opts);
+        addEventListener('resize',function(){ inst.resizeDrawingSurfaceToCanvas(); });
+      };
+      document.head.appendChild(sc);
+    }).catch(function(){});
+  }
+})();
+</script>
 </body>
 </html>
