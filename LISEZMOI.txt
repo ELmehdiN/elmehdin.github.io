@@ -1,0 +1,5 @@
+Mise en ligne / Upload
+1. Dépôt elmehdin.github.io sur GitHub : Add file > Upload files.
+2. Glissez tout le contenu de ce dossier (index.html, style.css, main.js, viewer.js, img, fonts), pas le dossier lui-même.
+3. Commit changes, puis attendez une à deux minutes.
+Version anglaise : https://elmehdin.github.io/?lang=en
